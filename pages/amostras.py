@@ -3,7 +3,7 @@ import pandas as pd
 
 from database import connection
 from components.data_table import render_data_table, show_analysis_details
-from components.dialog import show_details_dialog
+from components.dialog import show_details_dialog, add_product, get_products
 
 # Faz a conexão com o banco de dados
 conn = connection.get_connection()
@@ -31,16 +31,11 @@ columns = {
 
 
 # Barra de filtros
-with st.container(horizontal=True, vertical_alignment="center"):
+with st.container(horizontal=True, vertical_alignment="center", horizontal_alignment="right"):
     def create_sample():
         product = st.text_input("Produto")
 
-    if st.button("Adicionar Amostra", icon=":material/add:", type="primary", key="create_sample"):
-
-            show_details_dialog("Adicionar Amostra", create_sample, position="center")
-
-
-    with st.popover("Filtros", icon=":material/tune:"):
+    with st.popover("Filtros", icon=":material/tune:", type="primary"):
 
         selected_sectors = st.pills(
             "Setores",
@@ -59,6 +54,17 @@ with st.container(horizontal=True, vertical_alignment="center"):
         )
 
         st.caption(":material/emoji_objects: Dica: É possível selecionar mais de um filtro simultâneo.")
+
+    menu_samples = st.menu_button("",
+                                  icon=":material/more_vert:",
+                                  options=[":material/add: Adicionar Amostra",
+                                           ":material/settings: Gerenciar Produto"],
+                                           key="action_menu_samples",
+                                           type="tertiary",
+                                    )
+
+    if menu_samples == ":material/settings: Gerenciar Produto":
+        add_product(conn=conn)
 
 
 # Aplicação dos filtros
@@ -123,3 +129,6 @@ if selected_id is not None:
         sample_details,
         position="right"
     )
+
+df_teste = get_products(conn=conn) #PARA DEBUG REMOVER DEPOIS!!!
+st.dataframe(df_teste) #AQUI TAMBÉM

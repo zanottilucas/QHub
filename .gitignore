@@ -22,4 +22,4 @@ Thumbs.db
 !database/database.db
 
 # Outros
-.docx
+*.docx
