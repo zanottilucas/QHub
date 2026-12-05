@@ -29,6 +29,46 @@ columns = {
     "sector": "Setor"
 }
 
+
+# Barra de filtros
+with st.container(horizontal=True, vertical_alignment="center"):
+    def create_sample():
+        product = st.text_input("Produto")
+
+    if st.button("Adicionar Amostra", icon=":material/add:", type="primary", key="create_sample"):
+
+            show_details_dialog("Adicionar Amostra", create_sample, position="center")
+
+
+    with st.popover("Filtros", icon=":material/tune:"):
+
+        selected_sectors = st.pills(
+            "Setores",
+            options=sorted(df["sector"].dropna().unique().tolist()),
+            selection_mode="multi",
+            key="filter_sectors",
+            help="Deixe vazio para incluir todos os setores."
+        )
+
+        selected_status = st.pills(
+            "Status",
+            options=sorted(df["status"].dropna().unique().tolist()),
+            selection_mode="multi",
+            key="filter_status",
+            help="Deixe vazio para incluir todos os status."
+        )
+
+        st.caption(":material/emoji_objects: Dica: É possível selecionar mais de um filtro simultâneo.")
+
+
+# Aplicação dos filtros
+if selected_sectors:
+    df = df[df["sector"].isin(selected_sectors)]
+
+if selected_status:
+    df = df[df["status"].isin(selected_status)]
+
+
 # Renderização da tabela
 selected_id = render_data_table(
     df,
@@ -57,5 +97,6 @@ if selected_id is not None:
 
     show_details_dialog(
         "Detalhes da Amostra",
-        sample_details
+        sample_details,
+        position="right"
     )
