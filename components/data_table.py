@@ -74,3 +74,32 @@ def render_data_table(
 
     # Recupera o ID selecionado apenas uma vez
     return st.session_state.pop(selection_key, None)
+
+def show_analysis_details(
+    executor="Lucas Zanotti",
+    checker="Julia Alves",
+    started_at="Dec 05, 2026",
+    finished_at="Dec 05, 2026",
+    doseamento="98,9%",
+    dissolucao="98%",
+    uniformidade_conteudo="3,6",
+    produtos_degradacao="0,08%"
+
+): # ESSE DEF É TOTALMENTE PLACEHOLDER, FUTURAMENTE FAZER ELE FUNCIONAL!!!
+
+    users_info = {
+        ":material/person: Executor": executor,
+        ":material/person_check: Conferente": checker,
+        ":material/calendar_month: Data de início": started_at,
+        ":material/event_available: Data final": finished_at,
+    }
+
+
+    analysis_info = {
+        ":material/water_drop: Doseamento": doseamento,
+        ":material/water: Dissolução": dissolucao,
+        ":material/balance: Uniformidade de Conteúdo": uniformidade_conteudo,
+        ":material/water_voc: Produtos de Degradação": produtos_degradacao
+    }
+
+    return users_info, analysis_info

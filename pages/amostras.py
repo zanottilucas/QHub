@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 
 from database import connection
-from components.data_table import render_data_table
+from components.data_table import render_data_table, show_analysis_details
 from components.dialog import show_details_dialog
 
 # Faz a conexão com o banco de dados
@@ -91,9 +91,32 @@ if selected_id is not None:
         sample = df.loc[selected_id]
 
         st.subheader(sample["sample_code"])
-        st.write(f"**Setor:** {sample['sector']}")
-        st.write(f"**Tipo:** {sample['sample_type']}")
-        st.write(f"**Status:** {sample['status']}")
+        with st.container(horizontal=True, vertical_alignment="center"): # Se eu quiser colocar mais badges um do lado do outro
+            if sample['status'] == "Aprovada":
+                st.badge("Aprovada", color="green", icon=":material/check:")
+            elif sample['status'] == "Em análise":
+                st.badge("Em análise", color="blue", icon=":material/lab_research:")
+            elif sample['status'] == "Pendente":
+                st.badge("Pendente", color="violet", icon=":material/pending:")
+            elif sample['status'] == "Reprovada":
+                st.badge("Reprovada", color="red", icon=":material/block:")
+            elif sample['status'] == "Cancelada":
+                st.badge("Cancelada", color="gray", icon=":material/science_off:")
+            st.write(f"**:material/distance: Setor:** {sample['sector']}")
+            st.write(f":material/labs: **Tipo:** {sample['sample_type']}")
+
+        users_info, analysis_info = show_analysis_details() # AQUI É UM PLACEHOLDER, FUTURAMENTE FAZER ELE FUNCIONAL
+
+        users_details = st.table(
+        users_info,
+        border="horizontal",
+        )
+
+        st.write("Resultados")
+        analysis_details = st.table(
+            analysis_info,
+            border="horizontal",
+        )
 
     show_details_dialog(
         "Detalhes da Amostra",

@@ -20,3 +20,6 @@ Thumbs.db
 # Banco de dados
 *.db
 !database/database.db
+
+# Outros
+.docx

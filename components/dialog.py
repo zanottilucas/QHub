@@ -8,7 +8,7 @@ def show_details_dialog(title, content, position):
     @st.dialog(
         title,
         position=position,
-        width="large"
+        width="medium"
     )
     def dialog():
         content()
