@@ -1,0 +1,22 @@
+
+# Ambiente virtual Python
+.venv/
+__pycache__/
+*.pyc
+
+# Configurações Streamlit
+.streamlit/secrets.toml
+
+# Arquivos de ambiente
+.env
+
+# VS Code
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Banco de dados
+*.db
+!database/database.db
