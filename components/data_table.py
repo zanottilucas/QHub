@@ -77,11 +77,11 @@ def render_data_table(
 
 def show_analysis_details(
     executor="Lucas Zanotti",
-    checker="Julia Alves",
+    checker="Felipe Ribeiro",
     started_at="Dec 05, 2026",
-    finished_at="Dec 05, 2026",
+    finished_at="Dec 12, 2026",
     doseamento="98,9%",
-    dissolucao="98%",
+    dissolucao="99%",
     uniformidade_conteudo="3,6",
     produtos_degradacao="0,08%"
 

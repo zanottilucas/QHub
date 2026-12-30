@@ -62,6 +62,7 @@ def add_product(conn):
                 "Solução",
                 "Suspensão",
                 "Pó",
+                "Injetável",
                 "Outro"
             ]
         )

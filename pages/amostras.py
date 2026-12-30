@@ -10,9 +10,21 @@ conn = connection.get_connection()
 
 # Realiza a consulta
 query = """
-    SELECT *
-    FROM samples
-    ORDER BY sample_id
+    SELECT
+        s.sample_id,
+        s.sample_code,
+        COALESCE(
+            p.product_name,
+            'Não cadastrado (ID ' || s.product_id || ')'
+        ) AS product,
+        s.batch_id,
+        s.sample_type,
+        s.status,
+        s.created_at,
+        s.sector
+    FROM samples AS s
+    LEFT JOIN products AS p ON p.product_id = s.product_id
+    ORDER BY s.sample_id
 """
 
 # Transforma o query do SQL em dataframe
@@ -74,6 +86,14 @@ if selected_sectors:
 if selected_status:
     df = df[df["status"].isin(selected_status)]
 
+# Criar um "badge" nos status da tabela
+STATUS_COLORS = {
+    "Aprovada": "green",
+    "Em análise": "blue",
+    "Pendente": "violet",
+    "Reprovada": "red",
+    "Cancelada": "gray",
+}
 
 # Renderização da tabela
 selected_id = render_data_table(
@@ -84,7 +104,12 @@ selected_id = render_data_table(
             "Ação",
             type="tertiary",
             pinned=True
-        )
+        ),
+        "status": st.column_config.MultiselectColumn(
+        "Status",
+        options=list(STATUS_COLORS),
+        color=list(STATUS_COLORS.values()),
+        ),
     },
     action_column="Ação",
     key="samples"
@@ -96,7 +121,9 @@ if selected_id is not None:
     def sample_details():
         sample = df.loc[selected_id]
 
-        st.subheader(sample["sample_code"])
+        st.markdown(f"# {sample["product"]} :small[:grey[*Butilbrometo de Escopolamina 10 mg*]]")
+        st.divider(gap="xxsmall")
+        st.subheader(f":material/identity_platform: {sample["sample_code"]}")
         with st.container(horizontal=True, vertical_alignment="center"): # Se eu quiser colocar mais badges um do lado do outro
             if sample['status'] == "Aprovada":
                 st.badge("Aprovada", color="green", icon=":material/check:")
@@ -130,5 +157,5 @@ if selected_id is not None:
         position="right"
     )
 
-df_teste = get_products(conn=conn) #PARA DEBUG REMOVER DEPOIS!!!
-st.dataframe(df_teste) #AQUI TAMBÉM
+# df_teste = get_products(conn=conn) #PARA DEBUG REMOVER DEPOIS!!!
+# st.dataframe(df_teste) #AQUI TAMBÉM
